@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<meta name="description" content="Eu organizei matérias, metas semanais, sessões planejadas e realizadas e revisões em um planner simples que roda no navegador.">
+<title>Planner de Sessões de Estudo | Luduranoficiall</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <div>
+    <p class="marca">Luduranoficiall</p>
+    <h1>Planner de Sessões de Estudo</h1>
+    <p class="sub">Eu monto a semana por matéria, registro cada sessão e vejo o que ficou para revisar, sem conta e sem mensalidade.</p>
+    <p class="preco"><strong>a partir de R$ 67</strong> <span>from US$ 14</span> <span>desde 12 €</span></p>
+  </div>
+  <a class="botao zap" href="https://wa.me/5512996262600" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+</header>
+<main id="conteudo">
+  <section class="aviso" aria-label="Limites do produto">
+    <p><strong>Eu sou direto sobre o limite:</strong> este planner organiza o meu tempo e os meus registros. Eu não entrego conteúdo de curso, questões ou IA, e eu não prometo nota, aprovação ou memorização. As datas de revisão são sugestões calculadas dos intervalos que eu mesmo escolho.</p>
+    <p>Os dados ficam no armazenamento local deste navegador, sem conta, sem servidor e sem criptografia. Se eu limpar os dados do navegador, eu perco os registros, por isso eu exporto o CSV de tempos em tempos.</p>
+  </section>
+
+  <section aria-labelledby="resumo-titulo">
+    <h2 id="resumo-titulo">Meu resumo</h2>
+    <div id="resumo" class="grade-resumo" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="materias-titulo">
+    <h2 id="materias-titulo">1. Matérias e metas da semana</h2>
+    <form id="form-materia" class="cartao">
+      <label>Matéria <input name="name" required maxlength="80" placeholder="Exemplo: Matemática"></label>
+      <label>Meta semanal em minutos <input name="weeklyGoal" type="number" min="1" max="10080" required placeholder="300"></label>
+      <button type="submit">Adicionar matéria</button>
+      <p class="erro" id="erro-materia" role="alert"></p>
+    </form>
+    <div id="progresso"></div>
+  </section>
+
+  <section aria-labelledby="intervalos-titulo">
+    <h2 id="intervalos-titulo">2. Intervalos de revisão que eu escolho</h2>
+    <form id="form-intervalos" class="cartao">
+      <label>Dias depois da sessão, separados por vírgula
+        <input name="intervals" id="intervalos" inputmode="numeric" placeholder="1, 7, 15, 30">
+      </label>
+      <button type="submit">Salvar intervalos</button>
+      <p class="dica">Eu uso estes dias só para sugerir datas. Eu ajusto do meu jeito, conforme a minha rotina.</p>
+    </form>
+  </section>
+
+  <section aria-labelledby="sessao-titulo">
+    <h2 id="sessao-titulo">3. Nova sessão</h2>
+    <form id="form-sessao" class="cartao grade-form">
+      <label>Data <input name="date" type="date" required></label>
+      <label>Matéria <select name="subjectId" id="materia-sessao" required></select></label>
+      <label>Tópico <input name="topic" required maxlength="140" placeholder="Exemplo: funções do primeiro grau"></label>
+      <label>Situação
+        <select name="status"><option value="planejada">Planejada</option><option value="realizada">Realizada</option></select>
+      </label>
+      <label>Minutos planejados <input name="planned" type="number" min="0" max="1440" value="60"></label>
+      <label>Minutos reais <input name="actual" type="number" min="0" max="1440" value="0"></label>
+      <label>Técnica que eu usei <input name="technique" maxlength="80" placeholder="Exemplo: questões, resumo, leitura"></label>
+      <label>Foco que eu me dei, de 1 a 5 <input name="focus" type="number" min="1" max="5" step="1"></label>
+      <label>Próxima revisão <input name="nextReview" type="date"></label>
+      <div class="acoes">
+        <button type="button" id="sugerir">Ver datas sugeridas</button>
+        <button type="submit">Salvar sessão</button>
+      </div>
+      <p id="sugestoes" class="dica" aria-live="polite"></p>
+      <p class="erro" id="erro-sessao" role="alert"></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="revisoes-titulo">
+    <h2 id="revisoes-titulo">4. Revisões</h2>
+    <h3>Vencidas</h3><div id="vencidas"></div>
+    <h3>Próximas</h3><div id="proximas"></div>
+  </section>
+
+  <section aria-labelledby="sessoes-titulo">
+    <h2 id="sessoes-titulo">5. Minhas sessões</h2>
+    <div class="acoes sem-imprimir">
+      <button type="button" id="csv">Exportar CSV</button>
+      <button type="button" id="imprimir">Imprimir ou salvar em PDF</button>
+      <button type="button" id="exemplo">Carregar exemplo</button>
+      <button type="button" id="limpar" class="perigo">Apagar meus dados</button>
+    </div>
+    <div class="tabela-rolagem"><table>
+      <thead><tr><th>Data</th><th>Matéria</th><th>Tópico</th><th>Situação</th><th>Planejado</th><th>Real</th><th>Técnica</th><th>Foco</th><th>Revisão</th><th class="sem-imprimir">Ações</th></tr></thead>
+      <tbody id="lista"></tbody>
+    </table></div>
+  </section>
+</main>
+<footer>
+  <p>Eu desenvolvi este planner na Luduranoficiall, empresa de São José dos Campos, com atendimento 100% home office para todo o Brasil. CNPJ MEI 65.222.435/0001-26.</p>
+  <p><a href="https://wa.me/5512996262600" target="_blank" rel="noopener">Eu fecho escopo e orçamento pelo WhatsApp, em um toque</a> · <a href="https://www.luduranoficiall.com" target="_blank" rel="noopener">www.luduranoficiall.com</a></p>
+  <p>Preço: a partir de R$ 67 · from US$ 14 · desde 12 €.</p>
+</footer>
+<script src="assets/core.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
